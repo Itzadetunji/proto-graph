@@ -44,9 +44,18 @@ const main = async () => {
 
 	model.createClient(selectedApiKey.trim());
 
-	console.log(
-		chalk.green(`\n  API key set for ${chalk.bold(model.name)}. Done.\n`),
-	);
+	const question = "What is today's date?";
+	console.log(chalk.cyan(`\n  Asking ${model.name}: ${chalk.italic(question)}\n`));
+
+	try {
+		const response = await model.ask(selectedApiKey.trim(), question);
+		console.log(chalk.green("  Response:\n"));
+		console.log(chalk.white(`  ${response.trim().replace(/\n/g, "\n  ")}\n`));
+	} catch (err) {
+		console.error(chalk.red("  Error:"), err instanceof Error ? err.message : err);
+		process.exit(1);
+	}
+
 	process.exit(0);
 };
 

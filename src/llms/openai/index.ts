@@ -1,6 +1,19 @@
+import OpenAI from "openai";
+
 export const name = "OpenAI";
 export const id = "openai";
 
 export function createClient(apiKey: string) {
-  return { apiKey, name };
+	return new OpenAI({ apiKey });
+}
+
+export async function ask(apiKey: string, prompt: string): Promise<string> {
+	const client = createClient(apiKey);
+	const completion = await client.chat.completions.create({
+		model: "gpt-5.2",
+		messages: [{ role: "user", content: prompt }],
+	});
+	const text = completion.choices[0]?.message?.content;
+	if (text == null) throw new Error("No response from OpenAI");
+	return text;
 }
