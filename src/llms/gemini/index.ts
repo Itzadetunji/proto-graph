@@ -3,11 +3,11 @@ import { GoogleGenAI } from "@google/genai";
 export const name = "Gemini";
 export const id = "gemini";
 
-export function createClient(apiKey: string) {
+export const createClient = (apiKey: string) => {
 	return new GoogleGenAI({ apiKey });
-}
+};
 
-export async function ask(apiKey: string, prompt: string): Promise<string> {
+export const ask = async (apiKey: string, prompt: string): Promise<string> => {
 	const ai = createClient(apiKey);
 	const response = await ai.models.generateContent({
 		model: "gemini-3-pro",
@@ -16,4 +16,4 @@ export async function ask(apiKey: string, prompt: string): Promise<string> {
 	const text = response.text;
 	if (text == null) throw new Error("No response from Gemini");
 	return text;
-}
+};
